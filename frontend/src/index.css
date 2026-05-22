@@ -1,0 +1,231 @@
+/* Futuristic Glassmorphic Dark Design System */
+
+:root {
+  --bg-gradient: radial-gradient(circle at 50% 50%, #111625 0%, #07090e 100%);
+  --panel-bg: rgba(15, 20, 35, 0.6);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --panel-glow: rgba(0, 229, 255, 0.03);
+  
+  /* Harmonious Cyber Accents */
+  --accent-cyan: #00e5ff;
+  --accent-cyan-glow: rgba(0, 229, 255, 0.4);
+  --accent-purple: #a855f7;
+  --accent-purple-glow: rgba(168, 85, 247, 0.4);
+  --accent-magenta: #f43f5e;
+  --accent-magenta-glow: rgba(244, 63, 94, 0.4);
+  --accent-green: #00e676;
+  --accent-green-glow: rgba(0, 230, 118, 0.4);
+  --accent-amber: #ff9100;
+  --accent-amber-glow: rgba(255, 145, 0, 0.4);
+  
+  /* Text colors */
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: #080a0f;
+  background-image: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 10, 15, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan-glow);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-cyan:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.05);
+}
+
+.glass-panel-magenta {
+  border-color: rgba(244, 63, 94, 0.2);
+}
+.glass-panel-magenta:hover {
+  border-color: rgba(244, 63, 94, 0.4);
+  box-shadow: 0 0 30px rgba(244, 63, 94, 0.1);
+}
+
+/* Glowing Neon Text */
+.neon-text-cyan {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
+}
+.neon-text-purple {
+  color: var(--accent-purple);
+  text-shadow: 0 0 8px var(--accent-purple-glow);
+}
+.neon-text-magenta {
+  color: var(--accent-magenta);
+  text-shadow: 0 0 12px var(--accent-magenta-glow);
+}
+
+/* Pulse Animations */
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.2); }
+  50% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(244, 63, 94, 0.3);
+    border-color: rgba(244, 63, 94, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.8);
+    border-color: rgba(244, 63, 94, 1);
+  }
+}
+
+.pulse-glow-cyan {
+  animation: pulse-cyan 2s infinite;
+}
+
+.pulse-glow-red {
+  animation: pulse-red 1.5s infinite;
+}
+
+/* Micro-interactions & Buttons */
+.cyber-button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+.cyber-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px var(--accent-cyan-glow);
+  transform: translateY(-2px);
+}
+.cyber-button-cyan {
+  background: var(--accent-cyan-glow);
+  border-color: var(--accent-cyan);
+}
+.cyber-button-cyan:hover {
+  background: var(--accent-cyan);
+  color: #080a0f;
+  box-shadow: 0 0 20px var(--accent-cyan);
+}
+
+.cyber-button-magenta {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: var(--accent-magenta);
+}
+.cyber-button-magenta:hover {
+  background: var(--accent-magenta);
+  box-shadow: 0 0 20px var(--accent-magenta);
+}
+
+/* Typography styles */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* Sidebar Styling */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 10px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+.sidebar-link.active {
+  color: var(--accent-cyan);
+  background: rgba(0, 229, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.15);
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.04);
+}
+
+/* Grid & Layout Utilities */
+.app-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.main-content {
+  padding: 30px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-panel {
+    display: none; /* In production we would add a drawer, let's keep it clean */
+  }
+}
